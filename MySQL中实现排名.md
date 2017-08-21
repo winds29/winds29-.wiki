@@ -41,6 +41,8 @@ FROM players p, (
 SELECT @curRank := 0
 ) q
 ORDER BY age
+
+
 | PID |    NAME | AGE | RANK |
 |-----|---------|-----|------|
 |  10 |   Peter |  19 |    1 |
@@ -55,6 +57,7 @@ ORDER BY age
 |   7 |    Kris |  25 |   10 |
 |   1 |  Samual |  25 |   11 |
 |   8 | William |  26 |   12 |
+
 要在mysql中声明一个变量，你必须在变量名之前使用@符号。FROM子句中的(@curRank := 0)部分允许我们进行变量初始化，而不需要单独的SET命令。当然，也可以使用SET，但它会处理两个查询：
 
 SET @curRank := 0;
@@ -76,6 +79,7 @@ END AS rank
 FROM players p, 
 (SELECT @curRank :=0, @prevRank := NULL) r
 ORDER BY age
+
 | PID |    NAME | AGE | RANK |
 |-----|---------|-----|------|
 |  10 |   Peter |  19 |    1 |
@@ -90,6 +94,7 @@ ORDER BY age
 |   7 |    Kris |  25 |    7 |
 |   1 |  Samual |  25 |    7 |
 |   8 | William |  26 |    8 |
+
 如上所示，具有相同数据和排行的两行或多行，它们都会获得相同的排名。玩家Andre, Vino, John 和Tom都有相同的age，所以他们排名并列第二。下一个最高age的玩家(Brian)排名第3。这个查询相当于MSSQL和ORACLE 中的DENSE_RANK()函数。
 
 注：case when 条件1 then 结果1 when 条件2（:=赋值操作，类似条件true） then 结果2 end 当条件一不成立时，执行条件二
